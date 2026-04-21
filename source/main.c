@@ -7,8 +7,8 @@ int main(int argc, char *argv[])
 {
 	DIR *entry_dir = NULL;
 	struct dirent *dir_ent = NULL;
-	struct stat buffer = { 0 };
-	int entry_fd = { 0 };
+	struct stat stat_buffer = { };
+	int entry_fd = { };
 
 	if (argc != 2){
 		printf("Not entry directory provided\n");
@@ -22,12 +22,12 @@ int main(int argc, char *argv[])
 	}
 
 	while ((dir_ent = readdir(entry_dir)) != NULL){
-		if((fstatat(entry_fd, dir_ent->d_name, &buffer, 0)) != 0){
+		if((fstatat(entry_fd, dir_ent->d_name, &stat_buffer, 0)) != 0){
 			printf("Error reading the file: %s\n", dir_ent->d_name);
 			continue;
 		}
-		printf("%d    %ld    %s\n", buffer.st_mode, buffer.st_size,
-				dir_ent->d_name);
+		printf("%d    %ld    %s\n", stat_buffer.st_mode,
+				stat_buffer.st_size, dir_ent->d_name);
 	}
 	closedir(entry_dir);
 	return EXIT_SUCCESS;
