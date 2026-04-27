@@ -2,3 +2,4 @@ Test/
 Build/
 *.o
 *.a
+vgcore.*
