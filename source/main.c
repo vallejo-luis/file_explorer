@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <sys/stat.h>
 #include <fcntl.h>
+#include <error.h>
 
 /*
  * TODO
@@ -33,7 +34,7 @@ int main(int argc, char *argv[])
 	struct dirent *dir_ent = NULL;
 	struct stat stat_buffer = { };
 	struct file_mode_data mode_data = { }; 
-	int entry_fd = { };
+	int entry_fd = -1;
 
 	if (argc != 2) {
 		printf("Not entry directory provided\n");
@@ -42,14 +43,14 @@ int main(int argc, char *argv[])
 
 	if ((entry_dir = opendir(argv[1])) == NULL ||
 			(entry_fd = dirfd(entry_dir)) < 0) {
-		printf("Can't open the entry directory\n");
+		perror(argv[0]);
 		return EXIT_FAILURE;
 	}
 
 	while ((dir_ent = readdir(entry_dir)) != NULL) {
 		if((fstatat(entry_fd, dir_ent->d_name, &stat_buffer,
 						AT_SYMLINK_NOFOLLOW)) != 0) {
-			printf("Error reading the file: %s\n", dir_ent->d_name);
+			perror(dir_ent->d_name);
 			continue;
 		}
 
