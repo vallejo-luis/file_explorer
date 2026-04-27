@@ -10,13 +10,19 @@ A ls clone written in C (Work in Progress).
 
 
 # Output example:
-    drwxr-xr-x    106    .
-    drwxr-xr-x    106    ..
-    drwxr-xr-x    0    Directory1
+    drwxr-xr-x    48    Directory1
+    | drwxr-xr-x    80    Directory2
+    | | -rw-r--r--    0    main.rs
+    | | -rw-r--r--    0    bash.sh
+    | | -rw-r--r--    0    synlink_test2
+    | | lrwxrwxrwx    22    synlink_test3
+    | -rw-r--r--    0    text.txt
+    | -rw-r--r--    0    main.r
     -rw-r--r--    0    temp.py
     -rw-r--r--    0    test.java
     lrwxrwxrwx    7    symlink_test
     -rw-r--r--    97    eje.c
+    -rwxr-xr-x    12520    eje.a
     -rwxr-xr-x    12520    a.out
 
 
@@ -38,5 +44,4 @@ A ls clone written in C (Work in Progress).
 # TODO
 - Replace fstatat with statx (this will drop off the POSIX compliance on trade off for a better optimization).
 - Implement readlinkat() for getting the name of the files that the links point at.
-- Implement a recursive function to go down a directory tree.
 - Display file size values on a human readable format.
