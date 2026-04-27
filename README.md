@@ -32,7 +32,7 @@ A ls clone written in C (Work in Progress).
 
 
 # Run instructions
-- ./fil_exp {irectory path}
+- ./fil_exp {directory path}
 
 
 # TODO
